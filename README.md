@@ -107,41 +107,6 @@ or a commercial RPZ feed). It is loaded on the next start. `known_malicious.rpz`
 examples using reserved `.invalid` names. To enforce PhishOff's own blocks in BIND, load `rpz/phishoff.rpz` as
 `response-policy { zone "rpz.phishoff.local"; };`.
 
-## Deploying on AWS (EC2 + Docker)
-
-The repository is ready to build as a Docker image. Only the runtime files are copied into the image
-(see `.dockerignore`): `phishoff/`, `main.py`, `models/`, `data/*.txt`, `rpz/` and the demo log.
-
-1. **Launch an EC2 instance**: Amazon Linux 2023 or Ubuntu 24.04, `t3.small` or larger (the model needs ~300 MB RAM).
-2. **Security group**: allow inbound TCP **22** (SSH) and TCP **8080** from **your own IP only**. The dashboard
-   has no login, so do not open 8080 to `0.0.0.0/0`.
-3. **Install Docker** on the instance:
-   ```bash
-   sudo dnf install -y docker && sudo systemctl enable --now docker      # Amazon Linux
-   # or: sudo apt-get update && sudo apt-get install -y docker.io          # Ubuntu
-   ```
-4. **Copy the project and build**:
-   ```bash
-   scp -i key.pem -r PhishOFF_PROJECT ec2-user@<public-ip>:~/
-   ssh -i key.pem ec2-user@<public-ip>
-   cd PhishOFF_PROJECT
-   sudo docker build -t phishoff .
-   sudo docker run -d --name phishoff --restart unless-stopped -p 8080:8080 \
-        -v phishoff-logs:/app/logs phishoff
-   ```
-5. Open `http://<public-ip>:8080/`. Test the API:
-   ```bash
-   curl -X POST http://<public-ip>:8080/api/check -H "Content-Type: application/json" \
-        -d '{"domain": "paypa1-secure-login.tk"}'
-   ```
-
-Options: append `--demo` to the `docker run` command (after the image name: `phishoff python main.py web --host 0.0.0.0 --demo`)
-to start with sample traffic; add `--whois` for live RDAP lookups (the instance needs outbound internet).
-For HTTPS and a domain name, put an Application Load Balancer or Nginx with a certificate in front of port 8080.
-The same image runs on AWS App Runner or ECS Fargate (container port 8080).
-
-Run locally to check the image before deploying: `docker build -t phishoff . && docker run -p 8080:8080 phishoff`.
-
 ## Results
 
 Model trained on real data (Tranco, DGA families, OpenPhish/blocklists, CIC-Bell-DNS-2021, abuse.ch URLhaus and
