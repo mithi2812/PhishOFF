@@ -1,0 +1,22 @@
+# sample mixed traffic for demo
+www.wikipedia.org
+bluecoffee.com
+my-garden-shop.com
+paypa1-secure-login.tk
+gooogle.com
+amazon.account-verify.top
+xjkqpzvbnmtwlr.xyz
+q8w7e6r5t4y3u2i1o0.ml
+login.microsoft.com.evil-site.click
+mfrggzdfmztwq2lknnwg23tpobyxe43uovwgy3bamjzg6.t.evil-dns.com
+docs.python.org
+# string-similarity variants
+googel.com
+faceboook.com
+linkedln-careers.xyz
+netfilx.com
+# RPZ feed hits (rpz/feeds/known_malicious.rpz) and passthru
+malware-test.phishoff.invalid
+cdn.malware-test.phishoff.invalid
+c2-beacon.phishoff.invalid
+build01.intranet.phishoff.invalid

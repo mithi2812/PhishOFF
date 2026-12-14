@@ -1,0 +1,17 @@
+.git
+.vscode
+**/__pycache__
+**/*.pyc
+*.log.jsonl
+logs/
+tests/
+scripts/
+data/README.md
+data/*.csv
+data/rdap_cache.json
+results/evaluation.*
+results/model_comparison.*
+*.pdf
+*.docx
+Dockerfile
+.dockerignore

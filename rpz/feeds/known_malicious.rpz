@@ -1,0 +1,15 @@
+; PhishOff RPZ feed - known-malicious domains (first line of defence).
+; Drop curated feeds here (PhishTank / OpenPhish / URLhaus exports converted to RPZ, or a vendor RPZ).
+; Every *.rpz / *.zone file in rpz/feeds/ is loaded at start-up and checked before the ML engine runs.
+$TTL 300
+$ORIGIN rpz.phishoff.local.
+@ IN SOA localhost. root.localhost. (2026100801 3600 600 86400 300)
+  IN NS localhost.
+
+; --- known phishing / malware infrastructure (demo entries) ---
+malware-test.phishoff.invalid      IN CNAME .
+*.malware-test.phishoff.invalid    IN CNAME .
+login-paypal-secure.phishoff.invalid   IN CNAME .
+c2-beacon.phishoff.invalid         IN CNAME *.
+cryptominer-pool.phishoff.invalid  IN A 192.0.2.1
+*.cryptominer-pool.phishoff.invalid IN A 192.0.2.1

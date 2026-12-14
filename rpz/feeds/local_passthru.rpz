@@ -1,0 +1,9 @@
+; PhishOff RPZ - local passthru rules. Domains here are always allowed and skip ML scoring.
+; Use for internal services that look random to a model (e.g. CDN shard names, build hosts).
+$TTL 300
+$ORIGIN rpz.phishoff.local.
+@ IN SOA localhost. root.localhost. (2026100801 3600 600 86400 300)
+  IN NS localhost.
+
+intranet.phishoff.invalid     IN CNAME rpz-passthru.
+*.intranet.phishoff.invalid   IN CNAME rpz-passthru.

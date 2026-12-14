@@ -1,0 +1,41 @@
+; PhishOff RPZ - generated 2026-10-18 18:30:51 India Standard Time - 12 entries
+$TTL 300
+@ IN SOA localhost. root.localhost. (1792328451 3600 600 86400 300)
+  IN NS localhost.
+
+; risk=99 cat=tunneling [tunneling] Very long subdomain label (45 chars); [tunneling] High-entropy subdomain (H=4.49 bits/char)
+evil-dns.com.rpz.phishoff.local. IN CNAME .
+*.evil-dns.com.rpz.phishoff.local. IN CNAME .
+; risk=98 cat=typosquatting/phishing [typosquat] 'linkedln-careers' combines a homoglyph variant of 'linkedin' with extra words; [typosquat] Brand look-alike on high-abuse TLD .xyz
+linkedln-careers.xyz.rpz.phishoff.local. IN CNAME .
+*.linkedln-careers.xyz.rpz.phishoff.local. IN CNAME .
+; risk=98 cat=typosquatting/phishing [typosquat] Brand 'microsoft' appears in subdomain of unrelated domain 'evil-site.click'; [typosquat] Brand look-alike on high-abuse TLD .click
+evil-site.click.rpz.phishoff.local. IN CNAME .
+*.evil-site.click.rpz.phishoff.local. IN CNAME .
+; risk=98 cat=typosquatting/phishing [typosquat] Registrable name embeds brand 'paypal' with extra words (combosquatting); [typosquat] Brand look-alike on high-abuse TLD .tk
+paypa1-secure-login.tk.rpz.phishoff.local. IN CNAME .
+*.paypa1-secure-login.tk.rpz.phishoff.local. IN CNAME .
+; risk=97 cat=typosquatting/phishing [typosquat] Brand 'amazon' appears in subdomain of unrelated domain 'account-verify.top'; [typosquat] Brand look-alike on high-abuse TLD .top
+account-verify.top.rpz.phishoff.local. IN CNAME .
+*.account-verify.top.rpz.phishoff.local. IN CNAME .
+; risk=94 cat=dga/malware [ml] Letter patterns typical of malicious names ('jk', 'qp', 'kq'); [ml] Unnatural letter combinations (random-looking)
+xjkqpzvbnmtwlr.xyz.rpz.phishoff.local. IN CNAME .
+*.xjkqpzvbnmtwlr.xyz.rpz.phishoff.local. IN CNAME .
+; risk=93 cat=dga/malware [ml] Letter patterns typical of malicious names ('w7', 'e6', '6r'); [ml] Unnatural letter combinations (random-looking)
+q8w7e6r5t4y3u2i1o0.ml.rpz.phishoff.local. IN CNAME .
+*.q8w7e6r5t4y3u2i1o0.ml.rpz.phishoff.local. IN CNAME .
+; risk=86 cat=typosquatting/phishing [typosquat] 'faceboook' is 1 edit away from 'facebook'; [typosquat] 'faceboook' matches a generated repetition variant of 'facebook'
+faceboook.com.rpz.phishoff.local. IN CNAME .
+*.faceboook.com.rpz.phishoff.local. IN CNAME .
+; risk=83 cat=typosquatting/phishing [typosquat] 'netfilx' is 2 edits from 'netflix'; [typosquat] 'netfilx' matches a generated transposition variant of 'netflix'
+netfilx.com.rpz.phishoff.local. IN CNAME .
+*.netfilx.com.rpz.phishoff.local. IN CNAME .
+; risk=79 cat=typosquatting/phishing [typosquat] 'gooogle' is 1 edit away from 'google'; [typosquat] 'gooogle' matches a generated repetition variant of 'google'
+gooogle.com.rpz.phishoff.local. IN CNAME .
+*.gooogle.com.rpz.phishoff.local. IN CNAME .
+; risk=78 cat=typosquatting/phishing [typosquat] 'googel' matches a generated transposition variant of 'google'
+googel.com.rpz.phishoff.local. IN CNAME .
+*.googel.com.rpz.phishoff.local. IN CNAME .
+; risk=68 cat=dga/malware [ml] Hyphen-heavy name; [ml] Letter patterns typical of malicious names ('y-', '-g', 'en-')
+my-garden-shop.com.rpz.phishoff.local. IN CNAME .
+*.my-garden-shop.com.rpz.phishoff.local. IN CNAME .

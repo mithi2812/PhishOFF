@@ -1,0 +1,2 @@
+# Static blocklist (fast path). Add curated feeds here (PhishTank/OpenPhish/URLhaus exports).
+malware-test.phishoff.invalid

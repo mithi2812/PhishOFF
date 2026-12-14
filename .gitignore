@@ -1,0 +1,22 @@
+.venv/
+.vscode/
+
+__pycache__/
+*.pyc
+
+# Logs
+*.log
+*.jsonl
+
+# Generated outputs
+results/
+
+# Environment variables
+.env
+
+# Model files (if large)
+*.pkl
+*.joblib
+
+#dataset
+data/*.csv

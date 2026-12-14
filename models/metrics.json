@@ -1,0 +1,111 @@
+{
+  "model": "HistGradientBoosting stacker over lexical features + out-of-fold char n-gram LR score",
+  "ngram": {
+    "range": [
+      1,
+      6
+    ],
+    "C": 8.0,
+    "tagged": true
+  },
+  "rf_config": {
+    "n_estimators": 80,
+    "max_depth": 12,
+    "min_samples_leaf": 3
+  },
+  "ngram_weight": 0.8,
+  "threshold": 0.49000000000000005,
+  "stacker": {
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 63,
+    "max_iter": 400,
+    "l2_regularization": 1.0
+  },
+  "split": "60/20/20 stratified by category, grouped by registrable domain",
+  "n_train": 57177,
+  "n_test": 14892,
+  "validation_accuracy": 0.8881,
+  "accuracy": 0.8992,
+  "precision": 0.9366,
+  "recall": 0.8718,
+  "f1": 0.9031,
+  "roc_auc": 0.9586,
+  "false_positive_rate": 0.0688,
+  "confusion_matrix": {
+    "tn": 6400,
+    "fp": 473,
+    "fn": 1028,
+    "tp": 6991
+  },
+  "groups": {
+    "ALL": {
+      "accuracy": 0.8992,
+      "n": 14892
+    },
+    "Tranco vs DGA": {
+      "accuracy": 0.94,
+      "n": 7295
+    },
+    "Tranco vs phishing blocklists": {
+      "accuracy": 0.9257,
+      "n": 5937
+    },
+    "Main benchmark (Tranco + DGA + phishing lists)": {
+      "accuracy": 0.8989,
+      "n": 11644
+    },
+    "CIC-Bell-DNS-2021 (hard case)": {
+      "accuracy": 0.9002,
+      "n": 3248
+    }
+  },
+  "per_category_accuracy": {
+    "benign": 0.9312,
+    "dga": 0.9463,
+    "malware": 0.7626,
+    "phishing": 0.8737
+  },
+  "single_query_latency_ms": 5.005,
+  "top_features": [
+    [
+      "entropy",
+      0.18618439238319914
+    ],
+    [
+      "bigram_naturalness",
+      0.13739600500718202
+    ],
+    [
+      "length",
+      0.1349213341103465
+    ],
+    [
+      "suspicious_tld",
+      0.0786398349990767
+    ],
+    [
+      "rare_bigram_ratio",
+      0.06941473232462461
+    ],
+    [
+      "max_consonant_run",
+      0.065127524351718
+    ],
+    [
+      "label_entropy",
+      0.06177346350262318
+    ],
+    [
+      "label_length",
+      0.057288894214682806
+    ],
+    [
+      "hyphen_count",
+      0.052561838812166604
+    ],
+    [
+      "vowel_ratio",
+      0.029277049656308358
+    ]
+  ]
+}

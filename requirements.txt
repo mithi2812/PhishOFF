@@ -1,0 +1,6 @@
+# Pinned to the versions the saved model (models/phishoff_rf.joblib) was trained with.
+# A different scikit-learn version may fail to load the model or give different scores.
+scikit-learn==1.7.1
+numpy==2.3.2
+pandas==2.3.1
+joblib==1.5.1
